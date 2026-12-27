@@ -42,7 +42,11 @@ Appli Windows qui affiche le niveau de batterie des appareils dans la barre des 
 
 Toutes les copies installées la récupèrent seules (`src/Updater.cs`) : 2 min après le lancement puis toutes les 6 h, téléchargement dans le dossier d'installation, vérification de la taille et du SHA-256 annoncés par GitHub, puis `Jus-update.exe --updated` remplace l'ancienne version et la relance. Une version publiée doit donc toujours être une version qui marche : elle part chez tout le monde.
 
-Lancement au démarrage : clé Run et tâche planifiée `Jus` à l'ouverture de session (sans droits administrateur). La clé Run seule n'est pas lancée sur tous les Windows.
+Lancement au démarrage : tâche planifiée `Jus` à l'ouverture de session (sans droits administrateur), créée par l'interface COM `Schedule.Service`. La clé Run ne sert que si la tâche est refusée : seule, elle n'est pas lancée sur tous les Windows. Les copies d'avant la 1.5.5 avaient les deux, `RepairAutoStart` retire la clé.
+
+### Antivirus
+
+Defender a mis Jus en quarantaine le 25/12/2026 (`Trojan:Win32/Yomal!rfn`, détection générique, exe non signé). La cause exacte n'est pas connue. Depuis la 1.5.5, plus de `schtasks.exe` ni de `cmd /c ping & rmdir` cachés, un seul démarrage automatique, éditeur renseigné dans l'exe : ne pas les remettre. Ne jamais masquer le code (obfuscation, compression) ni ajouter d'exclusion Defender. En cas de fausse alerte : envoyer l'exe de la release sur https://www.microsoft.com/wdsi/filesubmission (« Software developer »). La vraie solution est de signer l'exe.
 
 ## Git
 

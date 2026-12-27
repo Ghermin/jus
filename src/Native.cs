@@ -150,7 +150,6 @@ namespace Jus
         [DllImport("gdi32")] public static extern bool DeleteDC(IntPtr dc);
         [DllImport("gdi32")] public static extern IntPtr SelectObject(IntPtr dc, IntPtr obj);
         [DllImport("gdi32")] public static extern bool DeleteObject(IntPtr obj);
-        [DllImport("kernel32")] public static extern bool AttachConsole(int pid);
 
         /// <summary>Taille de NativeOverlapped, pour l'allouer hors du tas géré.</summary>
         public static readonly int OverlappedSize = Marshal.SizeOf(typeof(NativeOverlapped));
